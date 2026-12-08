@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Learn Excel by doing. A private FARAD Analytics practice lab with realistic FaradMart sales data and guided beginner exercises.">
+  <title>Excel Practice Lab | FARAD Analytics</title>
+  <link rel="icon" href="assets/farad-logo.png"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="embedded.css"></head>
+<body>
+  <div id="app"></div>
+  <dialog id="rename-dialog"><form id="rename-form"><div class="dialog-icon">↳</div><h2>Name your worksheet</h2><p>Choose a clear name for this sales worksheet.</p><label for="sheet-name">Sheet name</label><input id="sheet-name" maxlength="31" autocomplete="off" required><p class="field-note">Up to 31 characters. Avoid : \ / ? * [ ]</p><p id="rename-error" class="input-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" id="cancel-rename">Cancel</button><button type="submit" class="button primary">Save name</button></div></form></dialog>
+  <dialog id="reset-dialog"><h2>Start this exercise again?</h2><p>This clears your current worksheet changes and hints for this exercise. Your other exercises stay saved.</p><div class="dialog-actions"><button class="button secondary" id="cancel-reset">Keep practising</button><button class="button primary" id="confirm-reset">Start again</button></div></dialog>
+  <dialog id="help-dialog"><div class="eyebrow">A SMALL GUIDE</div><h2>Your space to experiment</h2><p>This is an Excel-style learning lab. It supports the beginner skills in these exercises.</p><div class="help-list"><div><b>Choose a cell or range</b><p>Click a cell, drag across cells, or use the Name Box (for example D2:D9). On a phone, the Name Box is the easiest way to select a range.</p></div><div><b>Enter a value or formula</b><p>Select a cell, type in the formula bar and press Enter. Double-clicking a cell also opens the formula bar. Use arrow keys to move and Shift + arrows to extend a range.</p></div><div><b>Try these functions</b><p>SUM, AVERAGE, MIN, MAX, COUNT and ROUND; arithmetic with + − * /; and absolute references such as $I$12.</p></div><div><b>Keep your progress</b><p>Progress is saved in this browser on this device. No learner names or scores are sent anywhere. Download a CSV to open the raw sales data in Excel.</p></div></div><button class="button primary" id="close-help">Let’s practise</button></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+<script>
+const app=document.getElementById('app');let lastHeight=0;function reportHeight(){const h=Math.ceil(app.getBoundingClientRect().height)+2;if(Math.abs(h-lastHeight)>1){lastHeight=h;parent.postMessage({type:'farad-lab-height',height:h},location.origin);}}new ResizeObserver(reportHeight).observe(app);addEventListener('load',reportHeight);reportHeight();
+</script></body>
+</html>
