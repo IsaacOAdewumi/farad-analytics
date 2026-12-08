@@ -1,0 +1,1 @@
+.app-layout{min-height:0}.topbar{height:52px;padding:0 26px}.topbar .brand img,.topbar .brand-divider{display:none}.topbar .product-name{font-size:12px;color:#6c7787;font-weight:600}.topbar .avatar{display:none}@media(max-width:760px){.topbar{height:50px;padding:0 18px}.topbar .product-name{max-width:none;font-size:11px}.sidebar{top:50px}.top-actions{gap:11px}}
